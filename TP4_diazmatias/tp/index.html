@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Consulta Clientes</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        #resultado { margin-top: 20px; padding: 15px; border: 1px solid #ccc; background: #f9f9f9; }
+        input, button { padding: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Consultar Cliente</h1>
+    <input type="number" id="id" placeholder="Ingrese ID">
+    <button id="btnConsultar">Consultar</button>
+
+    <div id="resultado">Aquí aparecerán los resultados...</div>
+
+    <script>
+        $(document).ready(function(){
+            $("#btnConsultar").click(function(){
+                let id = $("#id").val();
+                if(id){
+                    $.ajax({
+                        url: "consulta.php",
+                        type: "GET",
+                        data: { id: id },
+                        success: function(respuesta){
+                            $("#resultado").html("<pre>"+JSON.stringify(respuesta, null, 2)+"</pre>");
+                        },
+                        error: function(){
+                            $("#resultado").html("Error al realizar la consulta.");
+                        }
+                    });
+                } else {
+                    alert("Ingrese un ID válido.");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
